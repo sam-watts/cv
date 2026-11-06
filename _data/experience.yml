@@ -1,79 +1,122 @@
-# Jobs
+# Jobs — the master "bank" for every role.
+#
+# Per role:
+#   id          stable handle used by tailored versions in _variants/ (don't rename once used)
+#   summary     default paragraph shown on the public CV
+#   highlights  pool of bullets. Each has an id, optional tags, and text.
+#               Bullets marked `extra: true` are bank-only: hidden on the public CV,
+#               available for a tailored version to pick.
+#   tools       tools/tech used in this role. Only printed when a version sets
+#               `show_role_tools: true` (see _variants/example.yml).
+#
+# Long-form private notes (context, numbers, stories) live in _private/notes.yml,
+# which is gitignored because this repo is public.
+
 - company: Freelance
+  id: freelance
   position: Software Engineer
   duration: Sep 2026 &mdash; Now
   summary: >
     Creating ML coding tasks used as RLHF training data for agentic coding models.
+  tools: []  # TODO: fill in
 
 - company: GreenFlip
+  id: greenflip
   position: Founding ML Engineer
   duration: Sep 2025 &mdash; Sep 2026 • 1yr
   summary: >
     I built ML models to assess residential homes for low-carbon heating retrofit, working across computer vision, geospatial, and tabular modelling.
     My solar panel placement algorithm had higher accuracy on maximum placeable panels than the Google Solar API on our internal evaluation set of diverse UK homes.
+  tools: []  # TODO: fill in
 
 - company: Continuum Industries
+  id: continuum
   position: Senior Software Engineer
   duration: May 2024 &mdash; Aug 2025 • 1yr 4m
   summary: >
-    I worked with genetic algorithms, machine learning and geospatial data to create tools that speed up the design of large-scale 
+    I worked with genetic algorithms, machine learning and geospatial data to create tools that speed up the design of large-scale
     linear infrastructure projects - most notably electricity transmission lines, whose fast development is crucial for
     the transition to renewable energy.
-
-    <ul class="resume-item-list">
-    <li>Led improvements to genetic algorithms, including smart visualisation of spatially diverse routes and efficient parallel runs of the core algorithms</li>
-    <li>Developed 2 ML prototypes to extract data from analogue maps and measure the width of roads from satellite imagery</li>
-    <li>Developed LLM-based tools for analysing possible transmission routes and generating technical reports</li>
-    </ul>
-
+  highlights:
+    - id: ga-improvements
+      tags: [optimisation, geospatial, visualisation, parallelism]
+      text: Led improvements to genetic algorithms, including smart visualisation of spatially diverse routes and efficient parallel runs of the core algorithms
+    - id: ml-prototypes
+      tags: [computer-vision, geospatial, prototyping]
+      text: Developed 2 ML prototypes to extract data from analogue maps and measure the width of roads from satellite imagery
+    - id: llm-tools
+      tags: [llm, agents, nlp]
+      text: Developed LLM-based tools for analysing possible transmission routes and generating technical reports
+  tools: []  # TODO: fill in
 
 - company: University of Edinburgh
+  id: edinburgh
   position: Research Fellow
   duration: Aug 2023 &mdash; Mar 2024 • 8m
   summary: >
     I worked with a novel retinal image dataset to
     develop deep learning models for the early detection of age-related macular
     degeneration, glaucoma and other retinal diseases.
-
-    <ul class="resume-item-list">
-    <li>Implemented semantic segmentation and classification models in PyTorch</li>
-    <li>Worked with retinal imaging foundation models using ViT architectures</li>
-    </ul>
+  highlights:
+    - id: segmentation
+      tags: [computer-vision, deep-learning, health]
+      text: Implemented semantic segmentation and classification models in PyTorch
+    - id: foundation-models
+      tags: [computer-vision, foundation-models, health, research]
+      text: Worked with retinal imaging foundation models using ViT architectures
+  tools: [PyTorch]  # TODO: check / extend
 
 - company: Too Good To Go
+  id: tgtg
   position: Machine Learning Engineer
   duration: Oct 2021 &mdash; Mar 2023 • 1yr 6m
   summary: >
     I worked on building a product recommendation system from the ground up.
     My work spanned a range of ML areas, from EDA and model development to CI/CD and productionising model workflows.
+  highlights:
+    - id: recommender-ab
+      tags: [recsys, experimentation, impact]
+      text: Designed and implemented a recommender model that increased user purchase conversion by 0.6pp versus a baseline in A/B tests (projected value of £1m+ per year)
+    - id: metaflow
+      tags: [mlops, leadership]
+      text: "Led the adoption of <a href=https://metaflow.org/>Metaflow</a> as our ML workflow tool, significantly speeding up development"
+    - id: recsys-research
+      tags: [recsys, research]
+      text: Experimented with new modelling approaches inspired by research presented at RecSys 2022
+  tools: [Metaflow]  # TODO: check / extend
 
-    <ul class="resume-item-list">
-    <li>Designed and implemented a recommender model that increased user purchase conversion by 0.6pp versus a baseline in A/B tests (projected value of £1m+ per year)</li>
-    <li>Led the adoption of <a href=https://metaflow.org/>Metaflow</a> as our ML workflow tool, significantly speeding up development</li>
-    <li>Experimented with new modelling approaches inspired by research presented at RecSys 2022</li>
-    </ul>
-  
 - company: John Lewis Partnership
+  id: jl-lead
   position: Lead Data Scientist, Product Recommendations
   duration: Mar 2021 &mdash; Oct 2021 • 8m
   summary: >
-    Led a team of 4 in the design and execution of data science and data engineering work, focusing on development of existing and new recommendations models - whilst still writing production code. 
+    Led a team of 4 in the design and execution of data science and data engineering work, focusing on development of existing and new recommendations models - whilst still writing production code.
     Achievements:
+  highlights:
+    - id: hyperparam-tuning
+      tags: [recsys, experimentation]
+      text: Implemented hyperparameter tuning using sklearn pipelines across all in-house models - boosting recommendation performance in A/B tests
+    - id: prod2vec
+      tags: [recsys, deep-learning]
+      text: Iterated on a sequence learning (Prod2Vec) model built on web browsing data in TensorFlow by exposing extra hyperparameters
+  tools: [scikit-learn, TensorFlow]  # TODO: check / extend
 
-    <ul class="resume-item-list">
-    <li>Implemented hyperparameter tuning using sklearn pipelines across all in-house models - boosting recommendation performance in A/B tests</li>
-    <li>Iterated on a sequence learning (Prod2Vec) model built on web browsing data in TensorFlow by exposing extra hyperparameters</li>
-    </ul>
-
-- position: Data Scientist
+# continuation of John Lewis Partnership (no company name, so it groups under the role above)
+- id: jl-ds
+  position: Data Scientist
   duration: Apr 2018 &mdash; Mar 2021 • 2yrs 11m
   summary: >
     I joined as one of the first members of a new Data Science team, working across product demand forecasting,
     supply chain optimisation with vehicle routing models, warehouse simulation, and counterfactual evaluation of experiments.
     From 2020 I specialised in product recommendations, developing in-house algorithms and making sure they delivered good results in production.
-
-    <ul class="resume-item-list">
-    <li>Productionised a recommendation model on GCP, using AI Platform for training and serving</li>
-    <li>Drove implementation of more granular A/B test analysis using Airflow and BigQuery</li>
-    <li>Organised a regular journal club, using recent publications to inform our product roadmap</li>
-    </ul>
+  highlights:
+    - id: gcp-productionise
+      tags: [mlops, cloud, recsys]
+      text: Productionised a recommendation model on GCP, using AI Platform for training and serving
+    - id: ab-analysis
+      tags: [experimentation, data-engineering]
+      text: Drove implementation of more granular A/B test analysis using Airflow and BigQuery
+    - id: journal-club
+      tags: [research, leadership]
+      text: Organised a regular journal club, using recent publications to inform our product roadmap
+  tools: [GCP AI Platform, Airflow, BigQuery]  # TODO: check / extend

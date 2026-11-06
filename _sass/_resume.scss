@@ -206,6 +206,7 @@
   }
 
   .resume-item-copy { margin: .75rem 0 0; }
+  .resume-item-tools { margin: .5rem 0 0; font-size: .9em; color: #555; }
 }
 
 // footer styles
@@ -369,6 +370,8 @@
 
       li { margin-bottom: .1rem; }
     }
+
+    .resume-item-tools { margin: .2rem 0 0; font-size: 8.5pt; }
 
     .resume-item-title,
     .resume-item-details,

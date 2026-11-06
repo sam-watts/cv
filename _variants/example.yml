@@ -1,0 +1,37 @@
+# Example tailored CV version. Copy to _variants/<name>.yml (gitignored) and build with:
+#   ./_scripts/build-pdf.sh <name>      -> _variants/pdf/<name>.pdf
+#
+# This file is layered over _config.yml, so ANY key from there can be overridden
+# (resume_title, resume_header_intro, resume_section_projects: false, ...).
+# Everything below is optional — leave a role out of `tailor` to use its defaults.
+
+resume_title: "Machine Learning Engineer"
+
+# Print a "Tools: ..." line under each role (from `tools` in _data/experience.yml).
+# Turn on for tool-focused job specs; leave off otherwise.
+show_role_tools: true
+
+tailor:
+  continuum:
+    # pick + order bullets by id from the bank; {text: ...} adds a one-off reworded bullet
+    highlights:
+      - llm-tools
+      - text: Built geospatial ML prototypes, including road-width measurement from satellite imagery
+      - ga-improvements
+    tools: [Python, Docker]               # override this role's tools for this version
+  edinburgh:
+    summary: >
+      Developed deep learning models for early detection of retinal disease from a novel imaging dataset.
+  tgtg:
+    highlights: [recommender-ab, metaflow]
+  jl-lead:
+    show_tools: false                     # per-role switch overrides show_role_tools
+  jl-ds:
+    hide: true                            # drop a role entirely
+
+# Replace the Tools section for this version (same shape as _data/skills.yml)
+skills:
+  - skill: • Python
+  - skill: • ML libraries - pytorch, sklearn, pandas
+  - skill: • Cloud Platforms - AWS & Google Cloud
+  - skill: • Docker, Terraform, CI/CD

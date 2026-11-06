@@ -62,11 +62,24 @@
         {% for job in site.data.experience %}
         <!-- group each company with its follow-on roles (entries without a company) so the PDF keeps them on one page -->
         {% if job.company %}{% unless forloop.first %}</div>{% endunless %}<div class="resume-company">{% endif %}
+        {% assign t = nil %}
+        {% if site.tailor and job.id %}{% assign t = site.tailor[job.id] %}{% endif %}
+        {% unless t.hide %}
+        {% assign summary = t.summary | default: job.summary %}
+        {% assign position = t.position | default: job.position %}
+        {% comment %} bullets: the tailored pick (bank ids or custom {text: ...} bullets, in order), else every bank bullet not marked extra {% endcomment %}
+        {% capture bullets %}{% if t.highlights %}{% for pick in t.highlights %}{% if pick.text %}<li>{{ pick.text }}</li>{% else %}{% assign h = job.highlights | where: "id", pick | first %}{% if h %}<li>{{ h.text }}</li>{% endif %}{% endif %}{% endfor %}{% else %}{% for h in job.highlights %}{% unless h.extra %}<li>{{ h.text }}</li>{% endunless %}{% endfor %}{% endif %}{% endcapture %}
+        {% assign show_tools = site.show_role_tools %}
+        {% if t.show_tools != nil %}{% assign show_tools = t.show_tools %}{% endif %}
+        {% assign tools = t.tools | default: job.tools %}
         <div class="resume-item" itemscope itemprop="worksFor" itemtype="http://schema.org/Organization">
           <h3 class="resume-item-title" itemprop="name">{{ job.company }}</h3>
-          <h4 class="resume-item-details" itemprop="description">{{ job.position }} &bull; {{ job.duration }}</h4>
-          <p class="resume-item-copy">{{ job.summary }}</p>
+          <h4 class="resume-item-details" itemprop="description">{{ position }} &bull; {{ job.duration }}</h4>
+          {% comment %} list inside the <p> on purpose: matches the original markup (and its spacing/page breaks) {% endcomment %}
+          <p class="resume-item-copy">{{ summary }}{% if bullets != "" %}<ul class="resume-item-list">{{ bullets }}</ul>{% endif %}</p>
+          {% if show_tools and tools.size > 0 %}<p class="resume-item-tools"><strong>Tools:</strong> {{ tools | join: ", " }}</p>{% endif %}
         </div><!-- end of resume-item -->
+        {% endunless %}
         {% if forloop.last %}</div>{% endif %}
         {% endfor %}
 
@@ -130,7 +143,8 @@
         <header class="section-header">
           <h2>Tools</h2>
         </header>
-        {% for skill in site.data.skills %}
+        {% assign skills = site.skills | default: site.data.skills %}
+        {% for skill in skills %}
         <div class="resume-item">
           <p class="resume-item-details">{{ skill.skill }}</h4>
           <p class="resume-item-copy">{{ skill.description }}</p>

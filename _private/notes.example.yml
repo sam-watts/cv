@@ -1,0 +1,9 @@
+# Copy to _private/notes.yml. Free-form notes per role, keyed by the role `id` in
+# _data/experience.yml. Never rendered; used as source material when tailoring.
+# _private/ is gitignored — back it up somewhere (it isn't on GitHub).
+
+continuum:
+  notes: |
+    Raw context, metrics, stack details, stories for interviews...
+  extra_bullets:
+    - Candidate bullet ideas not yet polished enough for the bank
